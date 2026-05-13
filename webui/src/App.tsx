@@ -6,9 +6,8 @@ import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import ForecastHistory from './pages/ForecastHistory';
 import AnalysisReport from './pages/AnalysisReport';
-
-const ForecastEntry = () => <div className="p-4 text-white">Forecast Entry Placeholder</div>;
-const Settings = () => <div className="p-4 text-white">Settings Placeholder</div>;
+import ForecastEntry from './pages/ForecastEntry';
+import Settings from './pages/Settings';
 
 export default function App() {
   return (
