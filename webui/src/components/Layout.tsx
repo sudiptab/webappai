@@ -45,7 +45,7 @@ export default function Layout() {
           <nav style={{display:'flex',alignItems:'center',gap:'0.25rem'}}>
             {[
               {to:'/',label:'Dashboard',end:true},
-              {to:'/forecasts',label:'History',end:false},
+              {to:'/forecasts',label:'History',end:true},
               ...((role==='ADMIN'||role==='ANALYST') ? [{to:'/forecasts/new',label:'Entry',end:false}] : []),
               ...(role==='ADMIN' ? [{to:'/settings',label:'Settings',end:false}] : []),
             ].map(link=>(
