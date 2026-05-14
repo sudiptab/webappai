@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import api from '../api/axios';
 import TrendChart from '../components/TrendChart';
 
-interface KPIs { total_skus: number; total_forecasted_units: number; high_risk_count: number; }
+interface KPIs { total_skus: number; total_forecasted_units: number; total_historical_units: number; high_risk_count: number; analyzed_count: number; }
 interface DashboardData { kpis: KPIs; trends: any[]; }
 
 /* ── KPI Card ─────────────────────────────────────────────── */
@@ -31,7 +31,7 @@ function KpiCard({ label, value, sub, accent, icon, delay='0s' }: {
 function KpiSkeleton() {
   return (
     <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(200px,1fr))',gap:'1.25rem',marginBottom:'2rem'}}>
-      {[0,1,2].map(i=>(
+      {[0,1,2,3,4].map(i=>(
         <div key={i} className="card" style={{padding:'1.5rem'}}>
           <div className="shimmer-bg" style={{height:'11px',width:'42%',borderRadius:'6px',marginBottom:'1.2rem'}}/>
           <div className="shimmer-bg" style={{height:'38px',width:'55%',borderRadius:'8px',marginBottom:'0.5rem'}}/>
@@ -97,7 +97,6 @@ export default function Dashboard() {
 
       {data && (
         <>
-          {/* ── KPI row ──────────────────────────────────────── */}
           <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(200px,1fr))',gap:'1.25rem',marginBottom:'2rem'}}>
             <KpiCard
               label="SKUs Tracked"
@@ -116,11 +115,27 @@ export default function Dashboard() {
               icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>}
             />
             <KpiCard
+              label="Historical Volume"
+              value={data.kpis.total_historical_units.toLocaleString()}
+              sub="Actual units recorded"
+              accent="linear-gradient(90deg,#8b5cf6,#a78bfa)"
+              delay="0.12s"
+              icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="3 3 3 21 21 21"/><polyline points="7 16 11 10 15 13 19 8"/></svg>}
+            />
+            <KpiCard
+              label="Analyses Run"
+              value={data.kpis.analyzed_count}
+              sub="AI reports generated"
+              accent="linear-gradient(90deg,#f59e0b,#f97316)"
+              delay="0.16s"
+              icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>}
+            />
+            <KpiCard
               label="High Risk Forecasts"
               value={data.kpis.high_risk_count}
               sub={data.kpis.high_risk_count > 0 ? 'Requires immediate action' : 'No high-risk items'}
               accent={data.kpis.high_risk_count > 0 ? 'linear-gradient(90deg,#f43f5e,#fb923c)' : 'linear-gradient(90deg,#10b981,#34d399)'}
-              delay="0.16s"
+              delay="0.2s"
               icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={data.kpis.high_risk_count>0?'#f43f5e':'#10b981'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>}
             />
           </div>
@@ -130,14 +145,17 @@ export default function Dashboard() {
             <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'1.5rem',gap:'1rem',flexWrap:'wrap'}}>
               <div>
                 <h2 style={{fontSize:'1rem',fontWeight:700,color:'var(--text-heading)',marginBottom:'0.2rem'}}>Demand Trend Analysis</h2>
-                <p style={{fontSize:'0.8rem',color:'var(--text-muted)'}}>Historical vs. AI-forecasted demand over reporting periods</p>
+                <p style={{fontSize:'0.8rem',color:'var(--text-muted)'}}>Historical vs. Forecast demand with variance — grouped by period</p>
               </div>
-              <div style={{display:'flex',alignItems:'center',gap:'1.25rem',fontSize:'0.78rem',color:'var(--text-muted)'}}>
+              <div style={{display:'flex',alignItems:'center',gap:'1.25rem',fontSize:'0.78rem',color:'var(--text-muted)',flexWrap:'wrap'}}>
                 <span style={{display:'flex',alignItems:'center',gap:'0.4rem'}}>
                   <span style={{width:'20px',height:'3px',background:'#6366f1',display:'inline-block',borderRadius:'2px'}}/>Historical
                 </span>
                 <span style={{display:'flex',alignItems:'center',gap:'0.4rem'}}>
                   <span style={{width:'20px',height:'0',display:'inline-block',borderTop:'2.5px dashed #10b981'}}/>Forecast
+                </span>
+                <span style={{display:'flex',alignItems:'center',gap:'0.4rem'}}>
+                  <span style={{width:'14px',height:'10px',background:'rgba(245,158,11,0.55)',display:'inline-block',borderRadius:'2px'}}/>Variance
                 </span>
               </div>
             </div>
